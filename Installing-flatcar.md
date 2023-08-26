@@ -1,4 +1,6 @@
-Create a flatcar image and make it a template
+## Get flatcar
+
+## Create a flatcar image and make it a template
 * Create a VM 
 ```
 VMID=xxx
@@ -25,7 +27,7 @@ qm set $VMID --ide2 local-lvm:cloudinit
 
 
 
-
+## Customize cloned vm
 * Set some cloudinit variable
 ```
 qm set $VMID ----ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
