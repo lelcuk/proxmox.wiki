@@ -44,14 +44,23 @@ qm set $VMID --ide2 local-lvm:cloudinit
 qm template $VMID
 ```
 
+## Generate ignition file to load kubeadm
+**SET the target VM ID**
+NEWVMID=???
 
+* Then generate the ignition file
+```
+IGN_FILE_LOCATION=/var/lib/vz/snippets
+```
 ## Customize cloned vm
 * Set some cloudinit variable
-NEWVMID=???
 ```
 qm clone $VMID $NEWVMID
-qm set $NEWVMID --args "-fw_cfg name=opt/org.flatcar-linux/config,file=/var/lib/vz/snippets/${NEWVMID}.json"
+qm set $NEWVMID --args "-fw_cfg name=opt/org.flatcar-linux/config,file=${IGN_FILE_LOCATION}/${NEWVMID}.json"
 ```
+
+
+
 
 #On hold
 #qm set $NEWVMID --ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
