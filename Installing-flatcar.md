@@ -2,12 +2,15 @@
 get flatcar images from [https://stable.release.flatcar-linux.net/amd64-usr/current/](https://stable.release.flatcar-linux.net/amd64-usr/current/)
 several possibilities:
 * iso: flatcar_production_iso_image.iso
-* packet flatcar_production_packet_image.bin.bz2
-* qemu flatcar_production_qemu_image.img.bz2
+* packet: flatcar_production_packet_image.bin.bz2
+* qemu: flatcar_production_qemu_image.img.bz2
 
 ## Create a flatcar image and make it a template
 * Create a VM 
 ```
+curl -o ~/flatcar_production_qemu_image.img.bz2 https://stable.release.flatcar-linux.net/amd64-usr/current/flatcar_production_qemu_image.img.bz2
+bzip2 -d ~/flatcar_production_qemu_image.img.bz2
+
 VMID=xxx
 qm create $VMID \
       --memory 4096 \
