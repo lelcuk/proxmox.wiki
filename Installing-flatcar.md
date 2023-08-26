@@ -52,5 +52,5 @@ qm set $NEWVMID --sshkey ??
 
 ```
 qm set $NEWVMID --cicustom "user=local:snippets/kubeadm.yml"
-qm cloudinit $NEWVMID
+qm cloudinit update $NEWVMID
 ```
