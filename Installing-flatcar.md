@@ -48,3 +48,9 @@ qm clone $VMID $NEWVMID
 qm set $NEWVMID --ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
 qm set $NEWVMID --sshkey ??
 ```
+
+
+```
+qm set $NEWVMID --cicustom "user=local:snippets/kubeadm.yml
+qm cloudinit $NEWVMID 70
+```
