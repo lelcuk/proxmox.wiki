@@ -42,7 +42,9 @@ qm template $VMID
 
 ## Customize cloned vm
 * Set some cloudinit variable
+NEWVMID=???
 ```
-qm set $VMID ----ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
-qm set 123 --sshkey ??
+qm clone $VMID $NEWVMID
+qm set $NEWVMID --ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
+qm set $NEWVMID --sshkey ??
 ```
