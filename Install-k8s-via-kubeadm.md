@@ -1,5 +1,5 @@
 ## Install Kubernetes on the first node
-`/etc/kubeadm.yml` that was uploaded in vm creation takes care of all the other staff
+We uploaded `/etc/kubeadm.yml` in vm creation
 
 ```yaml
 apiVersion: kubeadm.k8s.io/v1beta3
@@ -19,8 +19,9 @@ controllerManager:
 ```
 
 Start the first node
-```bash
 
+```bash
+# /etc/kubeadm.yml that's already in the disk image set the control-plan load-balancer address and the pod CIDR
 sudo kubeadm init --config /etc/kubeadm.yml --upload-certs
 ```
 
