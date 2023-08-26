@@ -33,7 +33,10 @@ qm set $VMID -scsihw virtio-scsi-pci --scsi0 local-lvm:vm-$VMID-disk-0
 qm set $VMID --boot order=scsi0\;ide2\;net0
 qm set $VMID --ide2 local-lvm:cloudinit
 ```
-
+* Make a template
+```
+qm template $VMID
+```
 
 
 ## Customize cloned vm
