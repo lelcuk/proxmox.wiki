@@ -1,4 +1,4 @@
-## Install Kubernetes on the first node
+### Install Kubernetes on the first node
 We uploaded `/etc/kubeadm.yml` in vm creation
 
 ```yaml
@@ -31,7 +31,8 @@ sudo kubeadm init phase upload-certs --upload-certs
 sudo kubeadm token create --print-join-command
 ```
 
-
+### Install CNI
+can't install cilium !!! tbd
 **Install calico from the manifest**, the Operator tries to install in wrong directory flex-volume-plugin-dir which is a read-only directory (???) so don't use it
 ```
 curl https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml -O
