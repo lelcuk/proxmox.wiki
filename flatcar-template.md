@@ -1,5 +1,5 @@
 Create a flatcar image and make it a template
-* create a vm 
+* Create a VM 
 ```
 VMID=xxx
 qm create $VMID \
@@ -15,10 +15,19 @@ qm create $VMID \
       --ostype l26 \
       --tablet 0 
 ```
-* import the flatcar image into the VM and mount as disk
+* Import the flatcar image into the VM and mount it as a disk
 ```
 qm disk import $VMID ~/flatcar_production_qemu_image.img local-lvm
 qm set $VMID -scsihw virtio-scsi-pci --scsi0 local-lvm:vm-$VMID-disk-0
 qm set $VMID --boot order=scsi0\;ide2\;net0
 qm set $VMID --ide2 local-lvm:cloudinit
+```
+
+
+
+
+* Set some cloudinit variable
+```
+qm set $VMID ----ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
+qm set 123 --sshkey ??
 ```
