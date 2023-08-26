@@ -50,7 +50,7 @@ qm template $VMID
 NEWVMID=???
 ```
 qm clone $VMID $NEWVMID
-qm set $NEWVMID --args "-fw_xcfg name=opt/org.flatcar-linux/config,file=${NEWVMID}.json"
+qm set $NEWVMID --args "-fw_cfg name=opt/org.flatcar-linux/config,file=${NEWVMID}.json"
 ```
 
 #On hold
