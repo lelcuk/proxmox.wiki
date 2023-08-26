@@ -42,7 +42,7 @@ kubectl apply -f calico.yaml
 
 ### Install metallb
 If you’re using kube-proxy in IPVS mode, since Kubernetes v1.14.2 you have to enable strict ARP mode.
-'kubectl edit configmap -n kube-system kube-proxy'
+`kubectl edit configmap -n kube-system kube-proxy`
 and set
 ```
 apiVersion: kubeproxy.config.k8s.io/v1alpha1
