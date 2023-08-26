@@ -4,9 +4,14 @@ several possibilities:
 * iso: flatcar_production_iso_image.iso
 * packet: flatcar_production_packet_image.bin.bz2
 * qemu: flatcar_production_qemu_image.img.bz2
+
+Get the latest image version 
 ```
-curl -o ~/flatcar_production_qemu_image.img.bz2 https://stable.release.flatcar-linux.net/amd64-usr/current/flatcar_production_qemu_image.img.bz2
-bzip2 -d ~/flatcar_production_qemu_image.img.bz2
+VER=$(curl https://stable.release.flatcar-linux.net/amd64-usr/current/version.txt | grep -m 1 FLATCAR_VERSION_ID= | cut -d = -f 2)
+echo $VER
+ 
+curl -o ~/flatcar-stable-${VER}_qemu_image.img.bz2 https://stable.release.flatcar-linux.net/amd64-usr/current/flatcar_production_qemu_image.img.bz2
+bzip2 -d ~/flatcar-stable-${VER}_qemu_image.img.bz2
 ```
 
 ## Create a flatcar image and make it a template
@@ -29,7 +34,7 @@ qm create $VMID \
 ```
 * Import the flatcar image into the VM and mount it as a disk
 ```
-qm disk import $VMID ~/flatcar_production_qemu_image.img local-lvm
+qm disk import $VMID ~/flatcar-stable-${VER}_qemu_image.img
 qm set $VMID -scsihw virtio-scsi-pci --scsi0 local-lvm:vm-$VMID-disk-0
 qm set $VMID --boot order=scsi0\;ide2\;net0
 qm set $VMID --ide2 local-lvm:cloudinit
