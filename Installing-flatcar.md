@@ -50,12 +50,10 @@ qm template $VMID
 NEWVMID=???
 ```
 qm clone $VMID $NEWVMID
-qm set $NEWVMID --ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
-qm set $NEWVMID --sshkey ??
+qm set $NEWVMID --args "-fw_xcfg name=opt/org.flatcar-linux/config,file=${NEWVMID}.json"
 ```
 
-
-```
-qm set $NEWVMID --args -fw_xcfg name=opt/org.flatcar-linux/config,file=${NEWVMID}
+#On hold
+#qm set $NEWVMID --ipconfig0 ip=10.10.20.21/24,gw=10.10.20.1
+#qm set $NEWVMID --sshkey ??
 #qm cloudinit update $NEWVMID
-```
