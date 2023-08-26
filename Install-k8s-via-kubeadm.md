@@ -1,4 +1,26 @@
+## Install Kubernetes on the first node
+`/etc/kubeadm.yml` that was uploaded in vm creation takes care of all the other staff
+
+```yaml
+apiVersion: kubeadm.k8s.io/v1beta3
+kind: InitConfiguration
+nodeRegistration:
+  kubeletExtraArgs:
+    volume-plugin-dir: "/opt/libexec/kubernetes/kubelet-plugins/volume/exec/"
+---
+apiVersion: kubeadm.k8s.io/v1beta3
+kind: ClusterConfiguration
+controlPlaneEndpoint: 10.10.10.1:6443
+networking:
+  podSubnet: "10.46.0.0/16"
+controllerManager:
+  extraArgs:
+    flex-volume-plugin-dir: "/opt/libexec/kubernetes/kubelet-plugins/volume/exec/"
 ```
+
+Start the first node
+```bash
+
 sudo kubeadm init --config /etc/kubeadm.yml --upload-certs
 ```
 
@@ -9,7 +31,7 @@ sudo kubeadm token create --print-join-command
 ```
 
 
-install calico from manifest, the Operator tries to install in read-only directory (???)
+**Install calico from the manifest**, the Operator tries to install in read-only directory (???) so don't use it
 ```
 curl https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml -O
 kubectl apply -f calico.yaml
