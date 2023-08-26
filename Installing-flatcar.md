@@ -14,6 +14,7 @@ bzip2 -d ~/flatcar_production_qemu_image.img.bz2
 ```
 VMID=xxx
 qm create $VMID \
+      --name "flatcar-te"
       --memory 4096 \
       --balloon 4096 \
       --cpu x86-64-v2-AES \
