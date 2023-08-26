@@ -56,6 +56,6 @@ qm set $NEWVMID --sshkey ??
 
 
 ```
-qm set $NEWVMID --cicustom "user=local:snippets/kubeadm.yml"
-qm cloudinit update $NEWVMID
+qm set $NEWVMID --args -fw_xcfg name=opt/org.flatcar-linux/config,file=${NEWVMID}
+#qm cloudinit update $NEWVMID
 ```
