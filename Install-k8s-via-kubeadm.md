@@ -22,7 +22,7 @@ controllerManager:
 curl -sS https://webi.sh/k9s | sh
 ```
 
-###Start the first node
+### Start the first node
 
 ```bash
 # /etc/kubeadm.yml that's already in the disk image set the control-plan load-balancer address and the pod CIDR
