@@ -25,7 +25,7 @@ qm create $VMID \
       --cpu x86-64-v2-AES \
       --cores 4 \
       --sockets 1 \
-      --agent 0 \
+      --agent 1 \
       --net0 virtio,bridge=vmbr100 \
       --ide2 none,media=cdrom\
       --scsihw virtio-scsi-pci \
