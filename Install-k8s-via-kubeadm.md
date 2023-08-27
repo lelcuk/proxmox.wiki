@@ -17,10 +17,6 @@ controllerManager:
   extraArgs:
     flex-volume-plugin-dir: "/opt/libexec/kubernetes/kubelet-plugins/volume/exec/"
 ```
-### Install k9s
-```bash
-curl -sS https://webi.sh/k9s | sh
-```
 
 ### Start the first node
 
@@ -28,6 +24,14 @@ curl -sS https://webi.sh/k9s | sh
 # /etc/kubeadm.yml that's already in the disk image set the control-plan load-balancer address and the pod CIDR
 sudo kubeadm init --config /etc/kubeadm.yml --upload-certs
 ```
+### Install k9s
+```bash
+mkdir .kube
+sudo cp /etc/kubernetes/admin.conf ~/.kube/config
+sudo chown -R alon.alon .kube
+curl -sS https://webi.sh/k9s | sh
+```
+
 
 When we need to retrieve keys for installing an extra control plan
 ```
