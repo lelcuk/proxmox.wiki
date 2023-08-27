@@ -17,8 +17,12 @@ controllerManager:
   extraArgs:
     flex-volume-plugin-dir: "/opt/libexec/kubernetes/kubelet-plugins/volume/exec/"
 ```
+### Install k9s
+```bash
+curl -sS https://webi.sh/k9s | sh
+```
 
-Start the first node
+###Start the first node
 
 ```bash
 # /etc/kubeadm.yml that's already in the disk image set the control-plan load-balancer address and the pod CIDR
@@ -39,10 +43,7 @@ can't install cilium !!! tbd
 curl https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml -O
 kubectl apply -f calico.yaml
 ```
-### Install k9s
-```bash
-curl -sS https://webi.sh/k9s | sh
-```
+
 
 ### Install metallb
 If you’re using kube-proxy in IPVS mode, since Kubernetes v1.14.2 you have to enable strict ARP mode.
