@@ -19,7 +19,7 @@ bzip2 -d ~/flatcar-stable-${VER}_qemu_image.img.bz2
 ```
 VMID=xxx
 qm create $VMID \
-      --name "flatcar-te" \
+      --name "flatcar-base" \
       --memory 4096 \
       --balloon 4096 \
       --cpu x86-64-v2-AES \
@@ -34,10 +34,13 @@ qm create $VMID \
 ```
 * Import the flatcar image into the VM and mount it as a disk
 ```
-qm disk import $VMID ~/flatcar-stable-${VER}_qemu_image.img
+qm disk import $VMID ~/flatcar-stable-${VER}_qemu_image.img local-lvm
 qm set $VMID -scsihw virtio-scsi-pci --scsi0 local-lvm:vm-$VMID-disk-0
 qm set $VMID --boot order=scsi0\;ide2\;net0
 qm set $VMID --ide2 local-lvm:cloudinit
+
+# we now set a basic ignition file with cure user password and ssh_key
+qm set $VMID --args "-fw_cfg name=opt/org.flatcar-linux/config,file=/var/lib/vz/snippets/base.json"
 ```
 * Make a template
 ```
