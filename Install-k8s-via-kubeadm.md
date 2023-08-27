@@ -31,6 +31,7 @@ sudo kubeadm init phase upload-certs --upload-certs
 sudo kubeadm token create --print-join-command
 ```
 
+
 ### Install CNI
 can't install cilium !!! tbd
 **Install calico from the manifest**, the Operator tries to install in wrong directory flex-volume-plugin-dir which is a read-only directory (???) so don't use it
@@ -38,7 +39,10 @@ can't install cilium !!! tbd
 curl https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml -O
 kubectl apply -f calico.yaml
 ```
-
+### Install k9s
+```bash
+curl -sS https://webi.sh/k9s | sh
+```
 
 ### Install metallb
 If you’re using kube-proxy in IPVS mode, since Kubernetes v1.14.2 you have to enable strict ARP mode.
