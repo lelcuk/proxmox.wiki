@@ -29,7 +29,12 @@ sudo kubeadm init --config /etc/kubeadm.yml --upload-certs
 mkdir .kube
 sudo cp /etc/kubernetes/admin.conf ~/.kube/config
 sudo chown -R alon.alon .kube
+rm .bash_profile
+cp -f ../../usr/share/skel/.bash_profile .bash_profile
+rm .bashrc
+cp -f ../../usr/share/skel/.bashrc .bashrc
 curl -sS https://webi.sh/k9s | sh
+source ~/.config/envman/PATH.env
 ```
 
 
