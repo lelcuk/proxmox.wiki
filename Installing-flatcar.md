@@ -62,7 +62,24 @@ qm clone $VMID $NEWVMID
 qm set $NEWVMID --args "-fw_cfg name=opt/org.flatcar-linux/config,file=${IGN_FILE_LOCATION}/${NEWVMID}.json"
 ```
 
-
+with curl
+```
+curl -s -D/dev/stderr -k \o-H "$(<header)" -b "$(<cookie)" \
+      -XPOST \
+      -d name="flatcar-base" \
+      -d memory=4096 \
+      -d balloon=4096 \
+      -d cpu=x86-64-v2-AES \
+      -d cores=4 \
+      -d sockets=1 \
+      -d agent=1 \
+      -d net0="virtio,bridge=vmbr100" \
+      -d ide2="none,media=cdrom" \
+      -d scsihw=virtio-scsi-pci \
+      -d ostype=l26 \
+      -d tablet=0 \
+    "https://127.0.0.1:8006/api2/json/nodes/olga/lxc"
+```
 
 
 #On hold
