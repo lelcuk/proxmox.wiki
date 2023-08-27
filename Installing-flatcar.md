@@ -57,13 +57,13 @@ IGN_FILE_LOCATION=/var/lib/vz/snippets
 ```
 ## Customize cloned vm
 * Set some cloudinit variable
-```
+```bash
 qm clone $VMID $NEWVMID
 qm set $NEWVMID --args "-fw_cfg name=opt/org.flatcar-linux/config,file=${IGN_FILE_LOCATION}/${NEWVMID}.json"
 ```
 
 with curl
-```
+```bash
 curl -s -D/dev/stderr -k \o-H "$(<header)" -b "$(<cookie)" \
       -XPOST \
       -d name="flatcar-base" \
