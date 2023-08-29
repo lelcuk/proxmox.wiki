@@ -24,6 +24,7 @@ controllerManager:
 # /etc/kubeadm.yml that's already in the disk image set the control-plan load-balancer address and the pod CIDR
 sudo kubeadm init --config /etc/kubeadm.yml --upload-certs
 ```
+
 ### Install k9s
 ```bash
 mkdir .kube
@@ -44,17 +45,31 @@ sudo kubeadm init phase upload-certs --upload-certs
 sudo kubeadm token create --print-join-command
 ```
 
-Disabling SELinux completely (possibly to install cilium or kubevirt
+### SELimux
+Disabling SELinux completely if we install cilium or kubevirt
+
 ```bash
 cp --remove-destination $(readlink -f /etc/selinux/config) /etc/selinux/config
 sed -i "s/SELINUX=permissive/SELINUX=disabled/g" /etc/selinux/config
 systemctl reboot
 ``` 
 
-
-
 ### Install CNI
-can't install cilium !!! tbd
+**Cilium** - need disabling SELinux 
+we need to get the cilium cli
+```bash
+CILIUM_CLI_VERSION=$(curl -s https://raw.githubusercontent.com/cilium/cilium-cli/main/stable.txt)
+CLI_ARCH=amd64
+curl -L --fail --remote-name-all https://github.com/cilium/cilium-cli/releases/download/${CILIUM_CLI_VERSION}/cilium-linux-${CLI_ARCH}.tar.gz{,.sha256sum}
+sha256sum --check cilium-linux-${CLI_ARCH}.tar.gz.sha256sum
+sudo tar xzvfC cilium-linux-${CLI_ARCH}.tar.gz /opt/bin
+rm cilium-linux-${CLI_ARCH}.tar.gz{,.sha256sum}
+
+cilium install --version 1.14.1
+```
+
+
+**OR Calico**
 **Install calico from the manifest**, the Operator tries to install in wrong directory flex-volume-plugin-dir which is a read-only directory (???) so don't use it
 ```
 curl https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml -O
