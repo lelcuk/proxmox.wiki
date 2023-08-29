@@ -70,6 +70,7 @@ cilium install --version 1.14.1
 
 
 **OR Calico**
+
 **Install calico from the manifest**, the Operator tries to install in wrong directory flex-volume-plugin-dir which is a read-only directory (???) so don't use it
 ```
 curl https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml -O
