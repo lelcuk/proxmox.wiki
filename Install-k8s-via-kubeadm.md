@@ -44,6 +44,14 @@ sudo kubeadm init phase upload-certs --upload-certs
 sudo kubeadm token create --print-join-command
 ```
 
+Disabling SELinux completely (possibly to install cilium or kubevirt
+```bash
+cp --remove-destination $(readlink -f /etc/selinux/config) /etc/selinux/config
+sed -i "s/SELINUX=permissive/SELINUX=disabled/g" /etc/selinux/config
+systemctl reboot
+``` 
+
+
 
 ### Install CNI
 can't install cilium !!! tbd
