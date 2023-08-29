@@ -44,8 +44,12 @@ When we need to retrieve keys for installing an extra control plan
 sudo kubeadm init phase upload-certs --upload-certs
 sudo kubeadm token create --print-join-command
 ```
+### install helm
+```bash
+curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | HELM_INSTALL_DIR=/opt/bin bash
+```
 
-### SELimux
+### SELimux issues
 Disabling SELinux completely if we install cilium or kubevirt
 
 ```bash
